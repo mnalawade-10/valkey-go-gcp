@@ -9,9 +9,10 @@ These are the scripts and the raw results behind the benchmark comparison in val
 | `scripts/` | Every script and test tool used for the run. `run_all.sh` runs everything; `summarize_official.py` prints the tables |
 | `results/official-20261123/` | The raw output of the run, its log (`run_all-official-20261123.log`) and every table (`official_summary.md`) |
 | `results/glide-check-20261126/` | A check that the comparison is fair to GLIDE: GLIDE's own benchmark tool, run on the same machine, measures the same GLIDE throughput, and GLIDE's limit is inside its own client |
+| `charts/` | The charts in valkey-go's README, made from the tables in `official_summary.md`. To redraw them, run `gnuplot charts.gp` in that folder |
 | `SHA256SUMS` | A checksum of every file |
 
-The README's throughput table comes from the L1 part (`results/official-20261123/readme_repro/results_l1_official-20261123/`). Its latency table comes from the fixed-rate part (`results/official-20261123/latency/results/rates-standalone-100B-official-20261123/`).
+The README's throughput table comes from the L1 part (`results/official-20261123/readme_repro/results_l1_official-20261123/`). Its latency table comes from the fixed-rate part (`results/official-20261123/latency/results/rates-standalone-100B-official-20261123/`). Its client-side caching tables come from the stale-read meter (`results/official-20261123/csc_stale/results-official-20261123/`) and the cache part (`results/official-20261123/latency/results/matrix-cache-standalone-100B-official-20261123/`).
 
 ## The machine and software
 
