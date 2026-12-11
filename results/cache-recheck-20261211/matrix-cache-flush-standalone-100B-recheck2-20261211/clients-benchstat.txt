@@ -1,0 +1,105 @@
+                                                         │ valkey-go.txt │
+                                                         │     req/s     │
+Latency/mode=standalone/size=100/load=hot50/inflight=1       14.50k ± 6%
+Latency/mode=standalone/size=100/load=hot50/inflight=10      69.89k ± 4%
+Latency/mode=standalone/size=100/load=hot50/inflight=100     321.7k ± 2%
+Latency/mode=standalone/size=100/load=hot90/inflight=1       14.83k ± 7%
+Latency/mode=standalone/size=100/load=hot90/inflight=10      70.69k ± 1%
+Latency/mode=standalone/size=100/load=hot90/inflight=100     321.4k ± 6%
+Latency/mode=standalone/size=100/load=hot99/inflight=1       14.69k ± 2%
+Latency/mode=standalone/size=100/load=hot99/inflight=10      70.22k ± 2%
+Latency/mode=standalone/size=100/load=hot99/inflight=100     322.8k ± 2%
+geomean                                                      69.24k
+
+                                                         │ valkey-go.txt │
+                                                         │    p50-us     │
+Latency/mode=standalone/size=100/load=hot50/inflight=1        63.50 ± 2%
+Latency/mode=standalone/size=100/load=hot50/inflight=10       135.0 ± 2%
+Latency/mode=standalone/size=100/load=hot50/inflight=100      299.5 ± 2%
+Latency/mode=standalone/size=100/load=hot90/inflight=1        62.50 ± 4%
+Latency/mode=standalone/size=100/load=hot90/inflight=10       134.0 ± 1%
+Latency/mode=standalone/size=100/load=hot90/inflight=100      300.0 ± 5%
+Latency/mode=standalone/size=100/load=hot99/inflight=1        62.50 ± 2%
+Latency/mode=standalone/size=100/load=hot99/inflight=10       134.5 ± 1%
+Latency/mode=standalone/size=100/load=hot99/inflight=100      299.0 ± 1%
+geomean                                                       136.3
+
+                                                         │ valkey-go.txt │
+                                                         │    p99-us     │
+Latency/mode=standalone/size=100/load=hot50/inflight=1       162.0 ± 86%
+Latency/mode=standalone/size=100/load=hot50/inflight=10      309.5 ± 13%
+Latency/mode=standalone/size=100/load=hot50/inflight=100     632.0 ±  6%
+Latency/mode=standalone/size=100/load=hot90/inflight=1       143.5 ± 25%
+Latency/mode=standalone/size=100/load=hot90/inflight=10      292.0 ±  4%
+Latency/mode=standalone/size=100/load=hot90/inflight=100     623.5 ± 15%
+Latency/mode=standalone/size=100/load=hot99/inflight=1       153.5 ± 10%
+Latency/mode=standalone/size=100/load=hot99/inflight=10      298.5 ±  4%
+Latency/mode=standalone/size=100/load=hot99/inflight=100     628.0 ±  3%
+geomean                                                      306.4
+
+                                                         │ valkey-go.txt │
+                                                         │    p999-us    │
+Latency/mode=standalone/size=100/load=hot50/inflight=1       442.5 ± 35%
+Latency/mode=standalone/size=100/load=hot50/inflight=10      623.0 ± 26%
+Latency/mode=standalone/size=100/load=hot50/inflight=100    1.256k ± 10%
+Latency/mode=standalone/size=100/load=hot90/inflight=1       425.5 ± 14%
+Latency/mode=standalone/size=100/load=hot90/inflight=10      596.0 ± 13%
+Latency/mode=standalone/size=100/load=hot90/inflight=100    1.209k ± 12%
+Latency/mode=standalone/size=100/load=hot99/inflight=1       434.5 ± 10%
+Latency/mode=standalone/size=100/load=hot99/inflight=10      609.0 ± 14%
+Latency/mode=standalone/size=100/load=hot99/inflight=100    1.216k ±  8%
+geomean                                                      687.2
+
+                                                         │ valkey-go.txt │
+                                                         │  cpu-us/req   │
+Latency/mode=standalone/size=100/load=hot50/inflight=1        50.54 ± 4%
+Latency/mode=standalone/size=100/load=hot50/inflight=10       46.61 ± 4%
+Latency/mode=standalone/size=100/load=hot50/inflight=100      16.95 ± 3%
+Latency/mode=standalone/size=100/load=hot90/inflight=1        50.37 ± 5%
+Latency/mode=standalone/size=100/load=hot90/inflight=10       46.50 ± 2%
+Latency/mode=standalone/size=100/load=hot90/inflight=100      16.96 ± 3%
+Latency/mode=standalone/size=100/load=hot99/inflight=1        49.97 ± 4%
+Latency/mode=standalone/size=100/load=hot99/inflight=10       46.67 ± 2%
+Latency/mode=standalone/size=100/load=hot99/inflight=100      16.99 ± 1%
+geomean                                                       34.13
+
+                                                         │ valkey-go.txt │
+                                                         │    rss-MiB    │
+Latency/mode=standalone/size=100/load=hot50/inflight=1        44.70 ± 1%
+Latency/mode=standalone/size=100/load=hot50/inflight=10       50.80 ± 2%
+Latency/mode=standalone/size=100/load=hot50/inflight=100      78.00 ± 2%
+Latency/mode=standalone/size=100/load=hot90/inflight=1        44.90 ± 4%
+Latency/mode=standalone/size=100/load=hot90/inflight=10       51.05 ± 2%
+Latency/mode=standalone/size=100/load=hot90/inflight=100      77.30 ± 2%
+Latency/mode=standalone/size=100/load=hot99/inflight=1        44.90 ± 4%
+Latency/mode=standalone/size=100/load=hot99/inflight=10       50.25 ± 2%
+Latency/mode=standalone/size=100/load=hot99/inflight=100      78.25 ± 2%
+geomean                                                       56.14
+
+                                                         │ valkey-go.txt │
+                                                         │ cache-hit-pct │
+Latency/mode=standalone/size=100/load=hot50/inflight=1      0.000 ± 0%
+Latency/mode=standalone/size=100/load=hot50/inflight=10     0.000 ± 0%
+Latency/mode=standalone/size=100/load=hot50/inflight=100    0.000 ± 0%
+Latency/mode=standalone/size=100/load=hot90/inflight=1      0.000 ± 0%
+Latency/mode=standalone/size=100/load=hot90/inflight=10     0.000 ± 0%
+Latency/mode=standalone/size=100/load=hot90/inflight=100    0.000 ± 0%
+Latency/mode=standalone/size=100/load=hot99/inflight=1      0.000 ± 0%
+Latency/mode=standalone/size=100/load=hot99/inflight=10     0.000 ± 0%
+Latency/mode=standalone/size=100/load=hot99/inflight=100    0.000 ± 0%
+geomean                                                                ¹
+¹ summaries must be >0 to compute geomean
+
+                                                         │ valkey-go.txt │
+                                                         │    errors     │
+Latency/mode=standalone/size=100/load=hot50/inflight=1      0.000 ± 0%
+Latency/mode=standalone/size=100/load=hot50/inflight=10     0.000 ± 0%
+Latency/mode=standalone/size=100/load=hot50/inflight=100    0.000 ± 0%
+Latency/mode=standalone/size=100/load=hot90/inflight=1      0.000 ± 0%
+Latency/mode=standalone/size=100/load=hot90/inflight=10     0.000 ± 0%
+Latency/mode=standalone/size=100/load=hot90/inflight=100    0.000 ± 0%
+Latency/mode=standalone/size=100/load=hot99/inflight=1      0.000 ± 0%
+Latency/mode=standalone/size=100/load=hot99/inflight=10     0.000 ± 0%
+Latency/mode=standalone/size=100/load=hot99/inflight=100    0.000 ± 0%
+geomean                                                                ¹
+¹ summaries must be >0 to compute geomean

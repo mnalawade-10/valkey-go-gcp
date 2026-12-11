@@ -1,0 +1,121 @@
+                                                         │ valkey-go.txt │          valkey-go_docache.txt           │
+                                                         │     req/s     │     req/s       vs base                  │
+Latency/mode=standalone/size=100/load=hot50/inflight=1      14.42k ± ∞ ¹     12.83k ± ∞ ¹         ~ (p=0.200 n=3) ²
+Latency/mode=standalone/size=100/load=hot50/inflight=10     70.89k ± ∞ ¹     80.90k ± ∞ ¹         ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot50/inflight=100    324.8k ± ∞ ¹     171.8k ± ∞ ¹         ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot90/inflight=1      14.67k ± ∞ ¹     54.49k ± ∞ ¹         ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot90/inflight=10     71.12k ± ∞ ¹    350.84k ± ∞ ¹         ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot90/inflight=100    317.3k ± ∞ ¹     754.9k ± ∞ ¹         ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot99/inflight=1      14.74k ± ∞ ¹    283.51k ± ∞ ¹         ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot99/inflight=10     70.40k ± ∞ ¹   1859.88k ± ∞ ¹         ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot99/inflight=100    313.3k ± ∞ ¹    2980.3k ± ∞ ¹         ~ (p=0.100 n=3) ²
+geomean                                                     69.06k           251.6k        +264.37%
+¹ need >= 6 samples for confidence interval at level 0.95
+² need >= 4 samples to detect a difference at alpha level 0.05
+
+                                                         │ valkey-go.txt │        valkey-go_docache.txt         │
+                                                         │    p50-us     │   p50-us     vs base                 │
+Latency/mode=standalone/size=100/load=hot50/inflight=1       63.00 ± ∞ ¹   15.00 ± ∞ ¹        ~ (p=0.700 n=3) ²
+Latency/mode=standalone/size=100/load=hot50/inflight=10     133.00 ± ∞ ¹   83.00 ± ∞ ¹        ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot50/inflight=100     297.0 ± ∞ ¹   114.0 ± ∞ ¹        ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot90/inflight=1      63.000 ± ∞ ¹   1.000 ± ∞ ¹        ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot90/inflight=10    133.000 ± ∞ ¹   1.000 ± ∞ ¹        ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot90/inflight=100   303.000 ± ∞ ¹   2.000 ± ∞ ¹        ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot99/inflight=1      63.000 ± ∞ ¹   1.000 ± ∞ ¹        ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot99/inflight=10    134.000 ± ∞ ¹   1.000 ± ∞ ¹        ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot99/inflight=100   305.000 ± ∞ ¹   1.000 ± ∞ ¹        ~ (p=0.100 n=3) ²
+geomean                                                      136.3         4.036        -97.04%
+¹ need >= 6 samples for confidence interval at level 0.95
+² need >= 4 samples to detect a difference at alpha level 0.05
+
+                                                         │ valkey-go.txt │         valkey-go_docache.txt         │
+                                                         │    p99-us     │    p99-us     vs base                 │
+Latency/mode=standalone/size=100/load=hot50/inflight=1       174.0 ± ∞ ¹    376.0 ± ∞ ¹        ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot50/inflight=10      290.0 ± ∞ ¹    464.0 ± ∞ ¹        ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot50/inflight=100     646.0 ± ∞ ¹   2085.0 ± ∞ ¹        ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot90/inflight=1       154.0 ± ∞ ¹    263.0 ± ∞ ¹        ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot90/inflight=10      285.0 ± ∞ ¹    348.0 ± ∞ ¹        ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot90/inflight=100     653.0 ± ∞ ¹   1762.0 ± ∞ ¹        ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot99/inflight=1       146.0 ± ∞ ¹    124.0 ± ∞ ¹        ~ (p=0.200 n=3) ²
+Latency/mode=standalone/size=100/load=hot99/inflight=10      298.0 ± ∞ ¹    136.0 ± ∞ ¹        ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot99/inflight=100     699.0 ± ∞ ¹    476.0 ± ∞ ¹        ~ (p=0.100 n=3) ²
+geomean                                                      312.5          426.9        +36.61%
+¹ need >= 6 samples for confidence interval at level 0.95
+² need >= 4 samples to detect a difference at alpha level 0.05
+
+                                                         │ valkey-go.txt │         valkey-go_docache.txt         │
+                                                         │    p999-us    │   p999-us     vs base                 │
+Latency/mode=standalone/size=100/load=hot50/inflight=1       481.0 ± ∞ ¹    575.0 ± ∞ ¹        ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot50/inflight=10      608.0 ± ∞ ¹    800.0 ± ∞ ¹        ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot50/inflight=100    1.267k ± ∞ ¹   3.257k ± ∞ ¹        ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot90/inflight=1       416.0 ± ∞ ¹    430.0 ± ∞ ¹        ~ (p=0.700 n=3) ²
+Latency/mode=standalone/size=100/load=hot90/inflight=10      576.0 ± ∞ ¹    550.0 ± ∞ ¹        ~ (p=0.400 n=3) ²
+Latency/mode=standalone/size=100/load=hot90/inflight=100    1.291k ± ∞ ¹   2.649k ± ∞ ¹        ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot99/inflight=1       439.0 ± ∞ ¹    325.0 ± ∞ ¹        ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot99/inflight=10      640.0 ± ∞ ¹    321.0 ± ∞ ¹        ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot99/inflight=100    1.276k ± ∞ ¹   2.597k ± ∞ ¹        ~ (p=0.100 n=3) ²
+geomean                                                      701.4          858.9        +22.45%
+¹ need >= 6 samples for confidence interval at level 0.95
+² need >= 4 samples to detect a difference at alpha level 0.05
+
+                                                         │ valkey-go.txt │        valkey-go_docache.txt         │
+                                                         │  cpu-us/req   │ cpu-us/req   vs base                 │
+Latency/mode=standalone/size=100/load=hot50/inflight=1       52.23 ± ∞ ¹   68.20 ± ∞ ¹        ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot50/inflight=10      46.37 ± ∞ ¹   37.32 ± ∞ ¹        ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot50/inflight=100     16.84 ± ∞ ¹   23.12 ± ∞ ¹        ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot90/inflight=1       50.45 ± ∞ ¹   16.60 ± ∞ ¹        ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot90/inflight=10     46.140 ± ∞ ¹   9.570 ± ∞ ¹        ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot90/inflight=100    17.150 ± ∞ ¹   8.530 ± ∞ ¹        ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot99/inflight=1      50.340 ± ∞ ¹   3.180 ± ∞ ¹        ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot99/inflight=10     46.190 ± ∞ ¹   2.670 ± ∞ ¹        ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot99/inflight=100    17.360 ± ∞ ¹   3.830 ± ∞ ¹        ~ (p=0.100 n=3) ²
+geomean                                                      34.30         11.12        -67.59%
+¹ need >= 6 samples for confidence interval at level 0.95
+² need >= 4 samples to detect a difference at alpha level 0.05
+
+                                                         │ valkey-go.txt │         valkey-go_docache.txt          │
+                                                         │    rss-MiB    │   rss-MiB     vs base                  │
+Latency/mode=standalone/size=100/load=hot50/inflight=1       46.60 ± ∞ ¹    67.60 ± ∞ ¹         ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot50/inflight=10      50.20 ± ∞ ¹   229.90 ± ∞ ¹         ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot50/inflight=100     76.50 ± ∞ ¹   497.10 ± ∞ ¹         ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot90/inflight=1       44.70 ± ∞ ¹    67.50 ± ∞ ¹         ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot90/inflight=10      49.90 ± ∞ ¹   210.00 ± ∞ ¹         ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot90/inflight=100     76.70 ± ∞ ¹   494.30 ± ∞ ¹         ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot99/inflight=1       44.70 ± ∞ ¹    61.70 ± ∞ ¹         ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot99/inflight=10      50.10 ± ∞ ¹   165.90 ± ∞ ¹         ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot99/inflight=100     76.40 ± ∞ ¹   335.10 ± ∞ ¹         ~ (p=0.100 n=3) ²
+geomean                                                      55.79          178.7        +220.26%
+¹ need >= 6 samples for confidence interval at level 0.95
+² need >= 4 samples to detect a difference at alpha level 0.05
+
+                                                         │ valkey-go.txt │      valkey-go_docache.txt       │
+                                                         │ cache-hit-pct │ cache-hit-pct  vs base           │
+Latency/mode=standalone/size=100/load=hot50/inflight=1        0.00 ± ∞ ¹     50.10 ± ∞ ¹  ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot50/inflight=10       0.00 ± ∞ ¹     50.00 ± ∞ ¹  ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot50/inflight=100      0.00 ± ∞ ¹     51.20 ± ∞ ¹  ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot90/inflight=1        0.00 ± ∞ ¹     89.90 ± ∞ ¹  ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot90/inflight=10       0.00 ± ∞ ¹     89.90 ± ∞ ¹  ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot90/inflight=100      0.00 ± ∞ ¹     90.20 ± ∞ ¹  ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot99/inflight=1        0.00 ± ∞ ¹     99.00 ± ∞ ¹  ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot99/inflight=10       0.00 ± ∞ ¹     99.00 ± ∞ ¹  ~ (p=0.100 n=3) ²
+Latency/mode=standalone/size=100/load=hot99/inflight=100      0.00 ± ∞ ¹     99.00 ± ∞ ¹  ~ (p=0.100 n=3) ²
+geomean                                                                ³     76.59        ?
+¹ need >= 6 samples for confidence interval at level 0.95
+² need >= 4 samples to detect a difference at alpha level 0.05
+³ summaries must be >0 to compute geomean
+
+                                                         │ valkey-go.txt │        valkey-go_docache.txt        │
+                                                         │    errors     │   errors     vs base                │
+Latency/mode=standalone/size=100/load=hot50/inflight=1       0.000 ± ∞ ¹   0.000 ± ∞ ¹       ~ (p=1.000 n=3) ²
+Latency/mode=standalone/size=100/load=hot50/inflight=10      0.000 ± ∞ ¹   0.000 ± ∞ ¹       ~ (p=1.000 n=3) ²
+Latency/mode=standalone/size=100/load=hot50/inflight=100     0.000 ± ∞ ¹   0.000 ± ∞ ¹       ~ (p=1.000 n=3) ²
+Latency/mode=standalone/size=100/load=hot90/inflight=1       0.000 ± ∞ ¹   0.000 ± ∞ ¹       ~ (p=1.000 n=3) ²
+Latency/mode=standalone/size=100/load=hot90/inflight=10      0.000 ± ∞ ¹   0.000 ± ∞ ¹       ~ (p=1.000 n=3) ²
+Latency/mode=standalone/size=100/load=hot90/inflight=100     0.000 ± ∞ ¹   0.000 ± ∞ ¹       ~ (p=1.000 n=3) ²
+Latency/mode=standalone/size=100/load=hot99/inflight=1       0.000 ± ∞ ¹   0.000 ± ∞ ¹       ~ (p=1.000 n=3) ²
+Latency/mode=standalone/size=100/load=hot99/inflight=10      0.000 ± ∞ ¹   0.000 ± ∞ ¹       ~ (p=1.000 n=3) ²
+Latency/mode=standalone/size=100/load=hot99/inflight=100     0.000 ± ∞ ¹   0.000 ± ∞ ¹       ~ (p=1.000 n=3) ²
+geomean                                                                ³                +0.00%               ³
+¹ need >= 6 samples for confidence interval at level 0.95
+² all samples are equal
+³ summaries must be >0 to compute geomean

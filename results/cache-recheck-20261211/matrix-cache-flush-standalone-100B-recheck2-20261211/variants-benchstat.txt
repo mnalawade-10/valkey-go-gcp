@@ -1,0 +1,106 @@
+                                                         │ valkey-go.txt │          valkey-go_docache.txt           │
+                                                         │     req/s     │     req/s       vs base                  │
+Latency/mode=standalone/size=100/load=hot50/inflight=1       14.50k ± 6%     14.47k ± 16%          ~ (p=0.853 n=10)
+Latency/mode=standalone/size=100/load=hot50/inflight=10      69.89k ± 4%    104.58k ±  2%    +49.62% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot50/inflight=100     321.7k ± 2%     299.6k ±  3%     -6.89% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot90/inflight=1       14.83k ± 7%     64.40k ±  6%   +334.21% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot90/inflight=10      70.69k ± 1%    466.14k ±  5%   +559.38% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot90/inflight=100     321.4k ± 6%    1150.5k ±  5%   +257.94% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot99/inflight=1       14.69k ± 2%    320.07k ± 15%  +2078.49% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot99/inflight=10      70.22k ± 2%   2020.37k ±  5%  +2777.23% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot99/inflight=100     322.8k ± 2%    3193.2k ±  7%   +889.21% (p=0.000 n=10)
+geomean                                                      69.24k          317.0k         +357.80%
+
+                                                         │ valkey-go.txt │        valkey-go_docache.txt         │
+                                                         │    p50-us     │    p50-us     vs base                │
+Latency/mode=standalone/size=100/load=hot50/inflight=1        63.50 ± 2%    11.00 ± 18%  -82.68% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot50/inflight=10      135.00 ± 2%    28.50 ±  2%  -78.89% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot50/inflight=100     299.50 ± 2%    65.50 ±  5%  -78.13% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot90/inflight=1       62.500 ± 4%    1.000 ±  0%  -98.40% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot90/inflight=10     134.000 ± 1%    1.000 ±  0%  -99.25% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot90/inflight=100    300.000 ± 5%    2.000 ±  0%  -99.33% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot99/inflight=1     62500.0m ± 2%   500.0m ±   ?  -99.20% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot99/inflight=10     134.500 ± 1%    1.000 ±  0%  -99.26% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot99/inflight=100    299.000 ± 1%    1.000 ±  0%  -99.67% (p=0.000 n=10)
+geomean                                                       136.3         3.014        -97.79%
+
+                                                         │ valkey-go.txt │         valkey-go_docache.txt         │
+                                                         │    p99-us     │    p99-us     vs base                 │
+Latency/mode=standalone/size=100/load=hot50/inflight=1       162.0 ± 86%    346.5 ± 13%  +113.89% (p=0.001 n=10)
+Latency/mode=standalone/size=100/load=hot50/inflight=10      309.5 ± 13%    364.0 ±  5%   +17.61% (p=0.002 n=10)
+Latency/mode=standalone/size=100/load=hot50/inflight=100     632.0 ±  6%   1264.0 ±  5%  +100.00% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot90/inflight=1       143.5 ± 25%    216.0 ±  6%   +50.52% (p=0.001 n=10)
+Latency/mode=standalone/size=100/load=hot90/inflight=10      292.0 ±  4%    261.0 ±  5%   -10.62% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot90/inflight=100     623.5 ± 15%   1383.0 ±  6%  +121.81% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot99/inflight=1      153.50 ± 10%    96.00 ± 24%   -37.46% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot99/inflight=10      298.5 ±  4%    124.0 ±  4%   -58.46% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot99/inflight=100     628.0 ±  3%    460.0 ± 13%   -26.75% (p=0.000 n=10)
+geomean                                                      306.4          344.3         +12.37%
+
+                                                         │ valkey-go.txt │        valkey-go_docache.txt         │
+                                                         │    p999-us    │   p999-us     vs base                │
+Latency/mode=standalone/size=100/load=hot50/inflight=1       442.5 ± 35%    523.0 ± 16%        ~ (p=0.105 n=10)
+Latency/mode=standalone/size=100/load=hot50/inflight=10      623.0 ± 26%    668.0 ±  5%        ~ (p=0.315 n=10)
+Latency/mode=standalone/size=100/load=hot50/inflight=100    1.256k ± 10%   2.175k ± 13%  +73.24% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot90/inflight=1       425.5 ± 14%    385.0 ±  3%   -9.52% (p=0.007 n=10)
+Latency/mode=standalone/size=100/load=hot90/inflight=10      596.0 ± 13%    446.0 ± 13%  -25.17% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot90/inflight=100    1.209k ± 12%   2.374k ± 10%  +96.36% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot99/inflight=1       434.5 ± 10%    289.0 ± 18%  -33.49% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot99/inflight=10      609.0 ± 14%    299.0 ±  7%  -50.90% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot99/inflight=100    1.216k ±  8%   2.431k ±  3%  +99.84% (p=0.000 n=10)
+geomean                                                      687.2          738.2         +7.42%
+
+                                                         │ valkey-go.txt │        valkey-go_docache.txt        │
+                                                         │  cpu-us/req   │ cpu-us/req   vs base                │
+Latency/mode=standalone/size=100/load=hot50/inflight=1        50.54 ± 4%   62.94 ± 14%  +24.54% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot50/inflight=10       46.61 ± 4%   32.05 ±  1%  -31.22% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot50/inflight=100      16.95 ± 3%   19.64 ±  4%  +15.90% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot90/inflight=1        50.37 ± 5%   14.46 ±  5%  -71.29% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot90/inflight=10      46.500 ± 2%   8.425 ±  4%  -81.88% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot90/inflight=100     16.965 ± 3%   7.610 ±  3%  -55.14% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot99/inflight=1       49.970 ± 4%   2.875 ± 15%  -94.25% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot99/inflight=10      46.675 ± 2%   2.530 ±  4%  -94.58% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot99/inflight=100     16.990 ± 1%   3.565 ±  4%  -79.02% (p=0.000 n=10)
+geomean                                                       34.13        9.946        -70.86%
+
+                                                         │ valkey-go.txt │        valkey-go_docache.txt         │
+                                                         │    rss-MiB    │   rss-MiB    vs base                 │
+Latency/mode=standalone/size=100/load=hot50/inflight=1        44.70 ± 1%    70.75 ± 4%   +58.28% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot50/inflight=10       50.80 ± 2%   253.85 ± 2%  +399.70% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot50/inflight=100      78.00 ± 2%   647.10 ± 5%  +729.62% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot90/inflight=1        44.90 ± 4%    71.80 ± 3%   +59.91% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot90/inflight=10       51.05 ± 2%   256.35 ± 3%  +402.15% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot90/inflight=100      77.30 ± 2%   559.95 ± 4%  +624.39% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot99/inflight=1        44.90 ± 4%    64.70 ± 5%   +44.10% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot99/inflight=10       50.25 ± 2%   173.80 ± 4%  +245.87% (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot99/inflight=100      78.25 ± 2%   269.85 ± 5%  +244.86% (p=0.000 n=10)
+geomean                                                       56.14         192.5       +242.93%
+
+                                                         │ valkey-go.txt │      valkey-go_docache.txt      │
+                                                         │ cache-hit-pct │ cache-hit-pct  vs base          │
+Latency/mode=standalone/size=100/load=hot50/inflight=1       0.00 ± 0%        50.20 ± 0%  ? (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot50/inflight=10      0.00 ± 0%        50.90 ± 0%  ? (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot50/inflight=100     0.00 ± 0%        52.60 ± 0%  ? (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot90/inflight=1       0.00 ± 0%        90.00 ± 0%  ? (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot90/inflight=10      0.00 ± 0%        90.10 ± 0%  ? (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot90/inflight=100     0.00 ± 0%        90.40 ± 0%  ? (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot99/inflight=1       0.00 ± 0%        99.00 ± 0%  ? (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot99/inflight=10      0.00 ± 0%        99.00 ± 0%  ? (p=0.000 n=10)
+Latency/mode=standalone/size=100/load=hot99/inflight=100     0.00 ± 0%        99.00 ± 0%  ? (p=0.000 n=10)
+geomean                                                                ¹      77.04       ?
+¹ summaries must be >0 to compute geomean
+
+                                                         │ valkey-go.txt │        valkey-go_docache.txt        │
+                                                         │    errors     │   errors    vs base                 │
+Latency/mode=standalone/size=100/load=hot50/inflight=1      0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=10) ¹
+Latency/mode=standalone/size=100/load=hot50/inflight=10     0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=10) ¹
+Latency/mode=standalone/size=100/load=hot50/inflight=100    0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=10) ¹
+Latency/mode=standalone/size=100/load=hot90/inflight=1      0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=10) ¹
+Latency/mode=standalone/size=100/load=hot90/inflight=10     0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=10) ¹
+Latency/mode=standalone/size=100/load=hot90/inflight=100    0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=10) ¹
+Latency/mode=standalone/size=100/load=hot99/inflight=1      0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=10) ¹
+Latency/mode=standalone/size=100/load=hot99/inflight=10     0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=10) ¹
+Latency/mode=standalone/size=100/load=hot99/inflight=100    0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=10) ¹
+geomean                                                                ²               +0.00%                ²
+¹ all samples are equal
+² summaries must be >0 to compute geomean

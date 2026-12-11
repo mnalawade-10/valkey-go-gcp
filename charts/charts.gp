@@ -1,5 +1,6 @@
 # The charts in valkey-go's README, made from the tables in
-# ../results/official-20261123/official_summary.md (medians of the Nov 23, 2026 run).
+# ../results/official-20261123/official_summary.md (medians of the Nov 23, 2026 run), except
+# the hit-rate chart (4.), which comes from the Dec 11, 2026 rerun with a FLUSHALL before each run.
 # Regenerate from this directory: gnuplot charts.gp
 
 set encoding utf8
@@ -141,24 +142,24 @@ set format y "%g"
 set xrange [*:*]
 
 # ---------------------------------------------------------------------------------------
-# 4. DoCache against Do at fixed hit rates ("Client-side cache at fixed hit rates"; absolute
-# medians from ../results/official-20261123/latency/results/matrix-cache-standalone-100B-
-# official-20261123/variants-benchstat.txt)
+# 4. DoCache against Do at fixed hit rates (absolute medians from the Dec 11, 2026 rerun with a
+# FLUSHALL before each run: ../results/cache-recheck-20261211/matrix-cache-flush-standalone-
+# 100B-recheck-20261211/variants-benchstat.txt)
 # Columns: hits, Do requests/s, DoCache requests/s
 $hits1 << EOD
-"50%"  15430  18090
-"90%"  15660  77170
-"99%"  15540 471110
+"50%"  14890  15240
+"90%"  14790  67860
+"99%"  14790 342280
 EOD
 $hits10 << EOD
-"50%"  74160   87600
-"90%"  74070  409070
-"99%"  74320 2160740
+"50%"  72140  107460
+"90%"  72270  480900
+"99%"  71270 2162600
 EOD
 $hits100 << EOD
-"50%" 348400  190600
-"90%" 346100  915800
-"99%" 346700 3192600
+"50%" 329200  309700
+"90%" 333000 1201200
+"99%" 331400 3314900
 EOD
 
 set output "cache_hit_rates.png"

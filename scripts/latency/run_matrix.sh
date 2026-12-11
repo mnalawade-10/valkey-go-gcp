@@ -22,6 +22,13 @@
 #   CLIENTS=valkey-go VARIANTS=valkey-go/docache LOADS="-conc 1,10,100 -hot 0.5|-conc 1,10,100 -hot 0.9|-conc 1,10,100 -hot 0.99" \
 #   OUT=results/matrix-cache ./run_matrix.sh
 #
+# The same with an empty server before every run: tracking_hook.sh flush runs FLUSHALL (which also empties
+# the server's client-tracking table) and preloads again, and tracking_hook.sh report logs the server's
+# tracking_total_keys after each run (in hooks.log). One hit rate and concurrency per run:
+#   CLIENTS=valkey-go VARIANTS=valkey-go/docache \
+#   LOADS="-conc 1 -hot 0.5|-conc 10 -hot 0.5|-conc 100 -hot 0.5|-conc 1 -hot 0.9|-conc 10 -hot 0.9|-conc 100 -hot 0.9|-conc 1 -hot 0.99|-conc 10 -hot 0.99|-conc 100 -hot 0.99" \
+#   BEFORE_RUN="./tracking_hook.sh flush" AFTER_RUN="./tracking_hook.sh report" OUT=results/matrix-cache-flush ./run_matrix.sh
+#
 # Needs the local servers from ../servers.sh up.
 set -uo pipefail
 cd "$(dirname "$0")"
@@ -38,6 +45,8 @@ VARIANTS=${VARIANTS-valkey-go/no-autopipe,valkey-go/always-pipe,valkey-go/flush-
 OUT=${OUT:-results/matrix-$MODE-${SIZE}B}
 BENCHSTAT=${BENCHSTAT:-benchstat}
 EXTRA=${EXTRA:-} # more flags for every run, e.g. -addr
+BEFORE_RUN=${BEFORE_RUN:-} # optional command before each run (gets BIN, RUN_NAME and RUN_ARGS), e.g. a FLUSHALL
+AFTER_RUN=${AFTER_RUN:-}   # optional command after each run
 # Workloads, separated by "|": each is one run of the tool per client and round.
 LOADS=${LOADS:-"-conc $CONC|-conc $BATCH_CONC -batch 10"}
 
@@ -51,6 +60,8 @@ go build -o "$BIN" . || exit 1
   echo "variants=$VARIANTS"
   echo "extra=$EXTRA"
   echo "loads=$LOADS"
+  echo "before_run=$BEFORE_RUN"
+  echo "after_run=$AFTER_RUN"
   go version
   grep -E "valkey-go|go-redis|valkey-glide" go.mod | xargs -L1 echo
 } > "$OUT/env.txt"
@@ -65,9 +76,11 @@ for r in $(seq "$COUNT"); do
     file="$PWD/$OUT/$(echo "$name" | tr / _).txt"
     IFS="|" read -ra LOADLIST <<< "$LOADS"
     for args in "${LOADLIST[@]}"; do
+      [ -z "$BEFORE_RUN" ] || BIN="$BIN" RUN_NAME="$name" RUN_ARGS="$args" bash -c "$BEFORE_RUN" >> "$OUT/hooks.log" 2>&1
       # shellcheck disable=SC2086 # $args and $EXTRA hold several flags on purpose
       taskset -c "$CPUS" "$BIN" -no-preload -mode "$MODE" -size "$SIZE" -dur "$DUR" -warm "$WARM" \
         -clients "$name" -benchfmt "$file" $args $EXTRA >> "$OUT/tables.md" 2>> "$OUT/stderr.log"
+      [ -z "$AFTER_RUN" ] || BIN="$BIN" RUN_NAME="$name" RUN_ARGS="$args" bash -c "$AFTER_RUN" >> "$OUT/hooks.log" 2>&1
     done
     echo "round $r/$COUNT: $name done"
   done

@@ -1,6 +1,6 @@
 # valkey-go, go-redis and GLIDE: benchmark scripts and raw results (Nov 2026)
 
-These are the scripts and the raw results behind the benchmark comparison in valkey-go's README ("Benchmark Comparison with go-redis and GLIDE"). Everything was measured on one machine on Nov 23, 2026.
+These are the scripts and the raw results behind the benchmark comparison in valkey-go's README ("Benchmark Comparison with go-redis and GLIDE"). Everything was measured on one machine on Nov 23, 2026, except the client-side cache at fixed hit rates, which was rerun on Dec 11, 2026 (see Notes).
 
 ## Contents
 
@@ -9,10 +9,11 @@ These are the scripts and the raw results behind the benchmark comparison in val
 | `scripts/` | Every script and test tool used for the run. `run_all.sh` runs everything; `summarize_official.py` prints the tables |
 | `results/official-20261123/` | The raw output of the run, its log (`run_all-official-20261123.log`) and every table (`official_summary.md`) |
 | `results/glide-check-20261126/` | A check that the comparison is fair to GLIDE: GLIDE's own benchmark tool, run on the same machine, measures the same GLIDE throughput, and GLIDE's limit is inside its own client |
-| `charts/` | The charts in valkey-go's README, made from the tables in `official_summary.md`. To redraw them, run `gnuplot charts.gp` in that folder |
+| `results/cache-recheck-20261211/` | The rerun of the client-side cache at fixed hit rates, with a `FLUSHALL` before each run (`matrix-cache-flush-…`, 10 rounds), and 3 rounds of the Nov 23 runs without it (`matrix-cache-noflush-…`), with the log of both. The `…-recheck2-20261211` folders are a second rerun with the same commands. Each `hooks.log` has the server's `tracking_total_keys` after every run |
+| `charts/` | The charts in valkey-go's README, made from the tables in `official_summary.md`, except the hit-rate chart, which comes from the Dec 11 rerun. To redraw them, run `gnuplot charts.gp` in that folder |
 | `SHA256SUMS` | A checksum of every file |
 
-The README's throughput table comes from the L1 part (`results/official-20261123/readme_repro/results_l1_official-20261123/`). Its latency table comes from the fixed-rate part (`results/official-20261123/latency/results/rates-standalone-100B-official-20261123/`). Its client-side caching tables come from the stale-read meter (`results/official-20261123/csc_stale/results-official-20261123/`) and the cache part (`results/official-20261123/latency/results/matrix-cache-standalone-100B-official-20261123/`).
+The README's throughput table comes from the L1 part (`results/official-20261123/readme_repro/results_l1_official-20261123/`). Its latency table comes from the fixed-rate part (`results/official-20261123/latency/results/rates-standalone-100B-official-20261123/`). Its client-side caching tables come from the stale-read meter (`results/official-20261123/csc_stale/results-official-20261123/`) and the Dec 11 rerun of the cache part (`results/cache-recheck-20261211/matrix-cache-flush-standalone-100B-recheck-20261211/`).
 
 ## The machine and software
 
@@ -62,6 +63,19 @@ The whole run takes about 6 hours; `PARTS="l1 rates" ./run_all.sh` runs only the
 | fleet | Startup time, and connections and server memory per app instance, 5 runs | `fleet/results-<tag>` |
 | failover | A local failover drill, 3 runs | `latency/results/failover-drill-<tag>-run1..3` |
 
+To rerun the cache part as for the README's hit-rate table, with a `FLUSHALL` before each run (about 20 minutes):
+
+```bash
+cd scripts
+IMAGE=valkey/valkey@sha256:139d21c97b1a956e42e29b1e4ede4752a6ff52d1a0db9ef0ff4954a570f23976 ./servers.sh up
+cd latency
+GOTOOLCHAIN=go1.27.3 COUNT=10 DUR=5s WARM=1s CLIENTS=valkey-go VARIANTS=valkey-go/docache \
+  LOADS="-conc 1 -hot 0.5|-conc 10 -hot 0.5|-conc 100 -hot 0.5|-conc 1 -hot 0.9|-conc 10 -hot 0.9|-conc 100 -hot 0.9|-conc 1 -hot 0.99|-conc 10 -hot 0.99|-conc 100 -hot 0.99" \
+  BEFORE_RUN="./tracking_hook.sh flush" AFTER_RUN="./tracking_hook.sh report" \
+  OUT=results/matrix-cache-flush-standalone-100B-<tag> ./run_matrix.sh
+cd .. && ./servers.sh down
+```
+
 ## Will you get the same numbers?
 
 You should get the same picture, but not the same absolute numbers:
@@ -83,3 +97,4 @@ To get as close as possible:
 - The raw files are as recorded, except that local paths in them were replaced with `<scripts>`, and the summary's title was renamed. For publication, the scripts' comments were made general, and benchstat is now taken from `PATH`; the measurement code is the code that produced these results.
 - During the run, an unrelated low-priority job ran for about a minute on the CPUs of one cluster node, while the fleet test's cluster part was running. That part was rerun afterwards, and its numbers matched within run-to-run noise (`fleet/results-official-20261123/fleet_cluster_recheck.txt`).
 - The valkeylock variant reported failed lock attempts at 1,000 requests in flight in later rounds. That's still being checked; it doesn't affect the client comparison.
+- **The Dec 11 rerun of the cache part.** The Nov 23 run never flushed the server between runs. `DoCache`'s misses, random keys out of 10 million that don't exist, filled the server's client-tracking table to its limit of 1,000,000 keys (`tracking-table-max-keys`) during the first `DoCache` run. From then on, the server evicted tracked keys and sent invalidations for them, which slowed `DoCache` down, most at 50% hits, where round 1 was faster than the other rounds. The rerun empties the server and loads the keys again before every run (`scripts/latency/tracking_hook.sh`, through `run_matrix.sh`'s `BEFORE_RUN` and `AFTER_RUN` hooks). With the flush, the table stayed below the limit in every run (at most 911,812 keys). Without it, the table reached 1,000,000 keys in the first `DoCache` run and stayed above 986,000. Since Nov 23, the machine was restarted and Docker was updated to 29.9.1, and the reruns came out lower than the Nov 23 run, with or without the flush (`Do` 2–10% lower, `DoCache` with 1 request in flight more), so compare the reruns with each other rather than with Nov 23. A second rerun with the same commands (`…-recheck2-20261211`) gave the same picture, with `DoCache` 3–7% lower than in the first; the README uses the first.

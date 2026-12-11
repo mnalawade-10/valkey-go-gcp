@@ -1,0 +1,49 @@
++ date -u
+Fri Dec 11 07:47:16 AM UTC 2026
++ ./servers.sh down
++ ./servers.sh up
++ echo 'servers up rc=0'
+servers up rc=0
++ cd latency
++ env COUNT=3 DUR=5s WARM=1s CLIENTS=valkey-go VARIANTS=valkey-go/docache 'LOADS=-conc 1,10,100 -hot 0.5|-conc 1,10,100 -hot 0.9|-conc 1,10,100 -hot 0.99' 'AFTER_RUN=./tracking_hook.sh report' OUT=results/matrix-cache-noflush-standalone-100B-recheck-20261211 ./run_matrix.sh
+round 1/3: valkey-go/docache done
+round 1/3: valkey-go done
+round 2/3: valkey-go done
+round 2/3: valkey-go/docache done
+round 3/3: valkey-go/docache done
+round 3/3: valkey-go done
+errors reported: 0
+done: results/matrix-cache-noflush-standalone-100B-recheck-20261211
++ echo 'control rc=0'
+control rc=0
++ env COUNT=10 DUR=5s WARM=1s CLIENTS=valkey-go VARIANTS=valkey-go/docache 'LOADS=-conc 1 -hot 0.5|-conc 10 -hot 0.5|-conc 100 -hot 0.5|-conc 1 -hot 0.9|-conc 10 -hot 0.9|-conc 100 -hot 0.9|-conc 1 -hot 0.99|-conc 10 -hot 0.99|-conc 100 -hot 0.99' 'BEFORE_RUN=./tracking_hook.sh flush' 'AFTER_RUN=./tracking_hook.sh report' OUT=results/matrix-cache-flush-standalone-100B-recheck-20261211 ./run_matrix.sh
+round 1/10: valkey-go/docache done
+round 1/10: valkey-go done
+round 2/10: valkey-go done
+round 2/10: valkey-go/docache done
+round 3/10: valkey-go/docache done
+round 3/10: valkey-go done
+round 4/10: valkey-go done
+round 4/10: valkey-go/docache done
+round 5/10: valkey-go/docache done
+round 5/10: valkey-go done
+round 6/10: valkey-go done
+round 6/10: valkey-go/docache done
+round 7/10: valkey-go/docache done
+round 7/10: valkey-go done
+round 8/10: valkey-go done
+round 8/10: valkey-go/docache done
+round 9/10: valkey-go/docache done
+round 9/10: valkey-go done
+round 10/10: valkey-go done
+round 10/10: valkey-go/docache done
+errors reported: 0
+done: results/matrix-cache-flush-standalone-100B-recheck-20261211
++ echo 'flush rc=0'
+flush rc=0
++ cd ..
++ ./servers.sh down
++ echo 'servers down rc=0'
+servers down rc=0
++ date -u
+Fri Dec 11 08:13:43 AM UTC 2026

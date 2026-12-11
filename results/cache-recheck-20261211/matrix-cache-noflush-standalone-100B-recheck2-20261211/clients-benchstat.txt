@@ -1,0 +1,113 @@
+                                                         │ valkey-go.txt │
+                                                         │     req/s     │
+Latency/mode=standalone/size=100/load=hot50/inflight=1      14.42k ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot50/inflight=10     70.89k ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot50/inflight=100    324.8k ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot90/inflight=1      14.67k ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot90/inflight=10     71.12k ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot90/inflight=100    317.3k ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot99/inflight=1      14.74k ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot99/inflight=10     70.40k ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot99/inflight=100    313.3k ± ∞ ¹
+geomean                                                     69.06k
+¹ need >= 6 samples for confidence interval at level 0.95
+
+                                                         │ valkey-go.txt │
+                                                         │    p50-us     │
+Latency/mode=standalone/size=100/load=hot50/inflight=1       63.00 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot50/inflight=10      133.0 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot50/inflight=100     297.0 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot90/inflight=1       63.00 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot90/inflight=10      133.0 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot90/inflight=100     303.0 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot99/inflight=1       63.00 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot99/inflight=10      134.0 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot99/inflight=100     305.0 ± ∞ ¹
+geomean                                                      136.3
+¹ need >= 6 samples for confidence interval at level 0.95
+
+                                                         │ valkey-go.txt │
+                                                         │    p99-us     │
+Latency/mode=standalone/size=100/load=hot50/inflight=1       174.0 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot50/inflight=10      290.0 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot50/inflight=100     646.0 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot90/inflight=1       154.0 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot90/inflight=10      285.0 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot90/inflight=100     653.0 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot99/inflight=1       146.0 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot99/inflight=10      298.0 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot99/inflight=100     699.0 ± ∞ ¹
+geomean                                                      312.5
+¹ need >= 6 samples for confidence interval at level 0.95
+
+                                                         │ valkey-go.txt │
+                                                         │    p999-us    │
+Latency/mode=standalone/size=100/load=hot50/inflight=1       481.0 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot50/inflight=10      608.0 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot50/inflight=100    1.267k ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot90/inflight=1       416.0 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot90/inflight=10      576.0 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot90/inflight=100    1.291k ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot99/inflight=1       439.0 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot99/inflight=10      640.0 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot99/inflight=100    1.276k ± ∞ ¹
+geomean                                                      701.4
+¹ need >= 6 samples for confidence interval at level 0.95
+
+                                                         │ valkey-go.txt │
+                                                         │  cpu-us/req   │
+Latency/mode=standalone/size=100/load=hot50/inflight=1       52.23 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot50/inflight=10      46.37 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot50/inflight=100     16.84 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot90/inflight=1       50.45 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot90/inflight=10      46.14 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot90/inflight=100     17.15 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot99/inflight=1       50.34 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot99/inflight=10      46.19 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot99/inflight=100     17.36 ± ∞ ¹
+geomean                                                      34.30
+¹ need >= 6 samples for confidence interval at level 0.95
+
+                                                         │ valkey-go.txt │
+                                                         │    rss-MiB    │
+Latency/mode=standalone/size=100/load=hot50/inflight=1       46.60 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot50/inflight=10      50.20 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot50/inflight=100     76.50 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot90/inflight=1       44.70 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot90/inflight=10      49.90 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot90/inflight=100     76.70 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot99/inflight=1       44.70 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot99/inflight=10      50.10 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot99/inflight=100     76.40 ± ∞ ¹
+geomean                                                      55.79
+¹ need >= 6 samples for confidence interval at level 0.95
+
+                                                         │ valkey-go.txt │
+                                                         │ cache-hit-pct │
+Latency/mode=standalone/size=100/load=hot50/inflight=1       0.000 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot50/inflight=10      0.000 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot50/inflight=100     0.000 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot90/inflight=1       0.000 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot90/inflight=10      0.000 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot90/inflight=100     0.000 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot99/inflight=1       0.000 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot99/inflight=10      0.000 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot99/inflight=100     0.000 ± ∞ ¹
+geomean                                                                ²
+¹ need >= 6 samples for confidence interval at level 0.95
+² summaries must be >0 to compute geomean
+
+                                                         │ valkey-go.txt │
+                                                         │    errors     │
+Latency/mode=standalone/size=100/load=hot50/inflight=1       0.000 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot50/inflight=10      0.000 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot50/inflight=100     0.000 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot90/inflight=1       0.000 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot90/inflight=10      0.000 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot90/inflight=100     0.000 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot99/inflight=1       0.000 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot99/inflight=10      0.000 ± ∞ ¹
+Latency/mode=standalone/size=100/load=hot99/inflight=100     0.000 ± ∞ ¹
+geomean                                                                ²
+¹ need >= 6 samples for confidence interval at level 0.95
+² summaries must be >0 to compute geomean
