@@ -45,7 +45,7 @@ IMAGE=valkey/valkey@sha256:139d21c97b1a956e42e29b1e4ede4752a6ff52d1a0db9ef0ff495
 python3 summarize_official.py official-<UTC date of the run> > summary.md
 ```
 
-The whole run takes about 6 hours; `PARTS="l1 rates" ./run_all.sh` runs only the parts behind the README tables. Keep the machine otherwise idle while it runs.
+The whole run takes about 6 hours; `PARTS="l1 rates stale" ./run_all.sh` runs only the parts behind the README tables, except the `DoCache` hit-rate table, which comes from the separate run below. Keep the machine otherwise idle while it runs.
 
 | Part | What it runs | Raw output |
 | :--- | :--- | :--- |
